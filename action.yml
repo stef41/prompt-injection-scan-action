@@ -1,0 +1,34 @@
+name: 'Prompt Injection Scanner'
+description: 'Scan prompt templates in your repository for potential injection vulnerabilities. Detects common attack patterns in system prompts and user-facing templates.'
+author: 'stef41'
+branding:
+  icon: 'shield'
+  color: 'red'
+
+inputs:
+  scan-path:
+    description: 'Path to scan for prompt templates'
+    required: false
+    default: '.'
+  extensions:
+    description: 'Comma-separated file extensions to scan'
+    required: false
+    default: '.py,.js,.ts,.yaml,.yml,.json,.txt,.md,.prompt'
+  severity-threshold:
+    description: 'Minimum severity to report (low, medium, high, critical)'
+    required: false
+    default: 'medium'
+  fail-on-finding:
+    description: 'Fail the workflow if vulnerabilities are found'
+    required: false
+    default: 'true'
+
+outputs:
+  findings-count:
+    description: 'Number of injection risks found'
+  findings-json:
+    description: 'JSON array of findings'
+
+runs:
+  using: 'node20'
+  main: 'index.js'
